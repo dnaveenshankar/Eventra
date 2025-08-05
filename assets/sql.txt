@@ -1,0 +1,65 @@
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    dob DATE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    emp_id VARCHAR(50),
+    mobile VARCHAR(20),
+    organization VARCHAR(100),
+    employment_status VARCHAR(50),
+    email VARCHAR(100),
+    address TEXT,
+    age INT,
+    gender VARCHAR(10),
+    designation VARCHAR(100),
+    photo VARCHAR(255),
+    linkedin VARCHAR(255),
+    github VARCHAR(255),
+    twitter VARCHAR(255),
+    instagram VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE events (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    event_name VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    event_type VARCHAR(100) NOT NULL,
+    date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    promo_video VARCHAR(255),
+    reg_deadline DATE NOT NULL,
+    entry_fees DECIMAL(10,2) DEFAULT 0.00,
+    hosted_by VARCHAR(255) NOT NULL,
+    venue VARCHAR(255) NOT NULL,
+    website VARCHAR(255),
+    poster VARCHAR(255) DEFAULT 'assets/logo.png',
+    status VARCHAR(50) DEFAULT 'Event Created',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE registrations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    event_id INT NOT NULL,
+    registration_code VARCHAR(20) UNIQUE,
+    registration_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    attendance ENUM('NOT MARKED', 'ABSENT', 'PRESENT', 'PARTIAL PRESENT') DEFAULT 'NOT MARKED',
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS results (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    event_id INT NOT NULL,
+    winner VARCHAR(255),
+    runner_up VARCHAR(255),
+    special_mention VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
+);
